@@ -1,6 +1,4 @@
-# Bosch BME280 temperature/pressure/humidity sensor
-# from https://github.com/catdog2/mpy_bme280_esp8266
-
+#from https://github.com/catdog2/mpy_bme280_esp8266
 from time import sleep_us
 from ustruct import unpack, unpack_from
 from array import array
