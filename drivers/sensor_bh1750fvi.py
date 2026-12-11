@@ -1,6 +1,10 @@
-# filename: sensors/sensor_bh1750fvi.py
-# WEMOS D1 Mini Board GPIO Map: D8 pull_down, D4 pull_down
-# D0=16, D1=5, D2=4, D3=0, D4=2, D5=14, D6=12, D7=13, D8=15
+# bh1750fvi driver for micropython on esp8266
+# usage:
+# import bh1750fvi
+# from machine import I2C,Pin
+# i2c = I2C(Pin(5),Pin(4))
+# result = bh1750fvi.sample(i2c) # in lux
+
 import machine, time
 
 class Sensor_BH1750FVI():
