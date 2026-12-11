@@ -55,13 +55,14 @@ class AHT10:
     self.mode = mode
 
   def dew_point(self):
+    t = self.t
     h = self.h
     prev_mode = self.mode
     self.mode = 0
     h = (log(h, 10) - 2) / 0.4343 + (17.62 * t) / (243.12 + t)
     return 243.12 * h / (17.62 - h)
   
-  def read():
+  def read(self):
     self.read_raw()
     self.t = self.get_temperature()
     self.h = self.get_humidity()
