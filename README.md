@@ -2,8 +2,13 @@
 # MicroPython
 > MicroPython is a full Python compiler and runtime that runs on the bare-metal. You get an interactive prompt (the REPL) to execute commands immediately, along with the ability to run and import scripts from the built-in filesystem. The REPL has history, tab completion, auto-indent and paste mode for a great user experience.
 
-I built these tools to help me use MicroPython in my classroom 
-(This was tested on Wemos D1 Mini - ESP8266)
+I built these tools to help me use MicroPython in my classroom.
+
+Tested on:
+
+- **ESP8266** (Wemos D1 Mini)
+- **ESP32**
+- **Raspberry Pi Pico**
 
 *NOTE*: You will find a custom version of MicroPython already with this files built in (wlan_manager, mqtt_manager, sensor_manager, board_manager and robot_manager) in the folder <a href=compiled>compiled</a> with instructions.
 
@@ -17,7 +22,7 @@ I built these tools to help me use MicroPython in my classroom
 </ul>
 
 
-*NOTE*: I created a custom version of MicroPython already with this files built in (wlan_manager, mqtt_manager, sensor_manager, board_manager and robot_manager). 
+*NOTE*: I created a custom version of MicroPython already with this files built in (wlan_manager, mqtt_manager, sensor_manager, board_manager and robot_manager).
 (You will find that custom version in the folder "<a href="compiled">compiled</a>" with instructions explaining how to install it)
 
 
@@ -33,7 +38,7 @@ I built these tools to help me use MicroPython in my classroom
 <table>
   <tr><td>GPIO15<td>GPIO0<td>GPIO2<td>Mode <td>Comment
   <tr><td> D8 <td> D3 <td> D4 <td>  <td>Comment
-  <tr><td>L     <td>H    <td>H    <td>Flash<td>boot from SPI Flash  
+  <tr><td>L     <td>H    <td>H    <td>Flash<td>boot from SPI Flash
   <tr><td>L     <td>L    <td>H    <td>UART<td>Program via UART (TX/RX)
   <tr><td>H     <td>any  <td>any  <td>SDIO<td>Boot from SD card
 </table>
@@ -45,7 +50,7 @@ The board_manager has some useful tools and the GPIO map.
 Send board_manager.py to board using:
 ```bash
 ampy -p /dev/ttyUSB0 put board_manager.py
-```  
+```
 Sample code to get GPIO:
 ```python
 from machine import Pin
@@ -60,7 +65,7 @@ for i in range(10):
 ```
 
 Sample code to use StatusLED:
-```python 
+```python
 from time import sleep
 from board_manager import D4, StatusLED
 
@@ -73,7 +78,7 @@ for i in range(10):
 ```
 
 Sample code to use NTP:
-```python 
+```python
 import ntptime # ntptime.settime()
 ntptime.host = 'ntp02.oal.ul.pt'
     
@@ -219,13 +224,13 @@ while True:
   print(sensor.values, sensor.values_dict)
   sleep(1)
 ```
-Note: also need to put the file `bme280.py` (or `bme280.mpy`) in the root folder using: 
+Note: also need to put the file `bme280.py` (or `bme280.mpy`) in the root folder using:
 ```bash
 ampy -p /dev/ttyUSB0 put bme280.py bme280.py
 ```
 
 
-# Sensor Manager :: Using HC-SR04 (UltraSonic distance sensor) 
+# Sensor Manager :: Using HC-SR04 (UltraSonic distance sensor)
 Sample code:
 ```python
 from machine import Pin
@@ -242,7 +247,7 @@ while True:
 ```
 
 
-# Sensor Manager :: Using VL53L0X (Light distance sensor) 
+# Sensor Manager :: Using VL53L0X (Light distance sensor)
 Sample code:
 ```python
 from machine import Pin, I2C
@@ -260,7 +265,7 @@ while True:
 ```
 
 
-# Sensor Manager :: Using BH1750FVI (Lux sensor) 
+# Sensor Manager :: Using BH1750FVI (Lux sensor)
 Sample code:
 ```python
 from machine import Pin, I2C
@@ -276,7 +281,7 @@ while True:
   print(sensor.values, sensor.values_dict)
   sleep(1)
 ```
-Address is `0x23` (Low) or `0x5c` (High)   
+Address is `0x23` (Low) or `0x5c` (High)
 
 
 # Sensor Manager :: Using PhotoGate
