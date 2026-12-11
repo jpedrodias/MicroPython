@@ -1,4 +1,5 @@
-# filename: sensors/sensor_sht30.py
+# class for SHT30 sensor
+
 class Sensor_SHT30():
   def __init__(self, i2c, address=0x45):
     if not isinstance(i2c, machine.I2C):
