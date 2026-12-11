@@ -1,4 +1,4 @@
-# filename: sensors/vl53l0x.py
+# class for VL53L0X time-of-flight distance sensor
 import micropython, machine, ustruct, time
 
 class TimeoutError(RuntimeError):
