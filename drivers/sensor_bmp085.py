@@ -1,4 +1,5 @@
-# filename: sensor_manager.py
+# class to read temperature, pressure and altitude from BMP085 sensor
+
 import micropython, machine, ustruct, time, math
 
 # from https://github.com/robert-hh/BMP085_BMP180
